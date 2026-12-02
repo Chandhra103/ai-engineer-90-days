@@ -1,0 +1,3129 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>AI Engineer in 90 Days (Copy)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: masthead with progress, sticky phase rail + filters, then one column of expandable day rows grouped by phase */
+:root{
+  --bg:#f6f9f7; --surface:#ffffff; --fg:#10221b; --muted:#536a60; --line:#d9e4de; --accent:#0d7a58; --accent-soft:#e1f2ea; --accent-fg:#ffffff;
+  --t-learn:#2f5bd3; --t-solve:#b4530f; --t-build:#0f7a52; --t-review:#6b4fb8; --t-mock:#b42a55; --t-apply:#0b7285;
+  --f-display:'Archivo',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1612; --surface:#12211b; --fg:#e4f0ea; --muted:#93ab9f; --line:#22382f; --accent:#4fd1a1; --accent-soft:#143027; --accent-fg:#0b1612;
+  --t-learn:#8aa8ff; --t-solve:#f4a261; --t-build:#5fd3a0; --t-review:#b9a2ff; --t-mock:#ff8fae; --t-apply:#66d0e0;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1612; --surface:#12211b; --fg:#e4f0ea; --muted:#93ab9f; --line:#22382f; --accent:#4fd1a1; --accent-soft:#143027; --accent-fg:#0b1612;
+  --t-learn:#8aa8ff; --t-solve:#f4a261; --t-build:#5fd3a0; --t-review:#b9a2ff; --t-mock:#ff8fae; --t-apply:#66d0e0;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:920px;margin:0 auto;padding-block:40px 80px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* Masthead */
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 26px;font-size:16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ctl{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ctl label,.ctl .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ctl input[type=date]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.prog{flex:1 1 220px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog-num{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 13px var(--f-body);padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+.btn.warn{color:var(--t-mock)}
+
+/* Outcomes */
+.outcomes{margin:28px 0 0;padding:18px 20px;border-radius:12px;background:var(--accent-soft)}
+.outcomes h2{font-family:var(--f-display);font-size:17px;margin:0 0 10px}
+.outcomes ul{margin:0;padding-left:20px;columns:2 300px;column-gap:28px}
+.outcomes li{margin:0 0 6px;break-inside:avoid}
+
+/* Sticky rail */
+.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-top:28px;border-bottom:1px solid var(--line)}
+.phases{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.ph{flex:0 0 auto;text-align:left;font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:120px}
+.ph:hover{border-color:var(--accent)}
+.ph b{display:block;font-size:13px;font-weight:600;white-space:nowrap}
+.ph span{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ph .mini{height:3px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.ph .mini i{display:block;height:100%;background:var(--accent);width:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 12px var(--f-body);padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* Phase sections */
+.phase{margin-top:36px;scroll-margin-top:150px}
+.phase-head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.phase-head h2{font-family:var(--f-display);font-weight:800;font-size:24px;letter-spacing:-.01em;margin:0}
+.phase-head .rng{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.phase-goal{color:var(--muted);margin:0 0 14px;max-width:70ch}
+
+/* Day rows */
+.day{display:block;border-top:1px solid var(--line);padding:4px 0;scroll-margin-top:150px}
+.day.today{background:var(--accent-soft);border-radius:10px;border-top-color:transparent;padding-inline:8px;margin-inline:-8px}
+.tick{flex:0 0 auto;width:24px;height:24px;margin-top:12px;border-radius:7px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;padding:0}
+.tick svg{width:14px;height:14px;opacity:0}
+.tick[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.tick[aria-pressed=true] svg{opacity:1}
+.day details{flex:1;min-width:0}
+.day summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:10px 0}
+.day summary::-webkit-details-marker{display:none}
+.dnum{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dnum b{color:var(--fg);font-weight:600}
+.dtitle{font-weight:600;font-size:15.5px;min-width:0}
+.day.done .dtitle{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.pill{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.caret{display:none}
+.todaytag{font-family:var(--f-mono);font-size:10.5px;color:var(--accent);margin-left:6px}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px;padding:4px 0 18px}
+.sec h4{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.sec ul{margin:0;padding-left:18px}
+.sec li{margin:0 0 5px}
+.sec.full{grid-column:1/-1}
+.sec.check{padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0}
+.sec.check p{margin:0}
+.vid .kind{font-family:var(--f-mono);font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;white-space:nowrap;display:inline-block;margin-left:2px}
+
+/* Footer */
+.resources{margin-top:48px;border-top:2px solid var(--fg);padding-top:20px}
+.resources h2{font-family:var(--f-display);font-size:22px;margin:0 0 12px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 24px}
+.res-grid div{min-width:0}
+.res-grid small{display:block;color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin-top:22px;max-width:70ch}
+
+@media (max-width:640px){
+  .body{grid-template-columns:1fr}
+  .day summary{grid-template-columns:1fr auto}
+  .dnum{grid-column:1/-1}
+  .controls{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="h1"></h1>
+    <p class="lede" id="lede"></p>
+    <div class="controls">
+      <div class="btns"><button class="btn primary" id="expand" type="button">Expand all days</button></div>
+    </div>
+    <section class="outcomes" id="outcomes" hidden><h2 id="outh"></h2><ul id="outlist"></ul></section>
+  </header>
+
+  <div class="rail">
+    <div class="phases" id="phases"></div>
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <main id="main"></main>
+
+  <section class="resources">
+    <h2>Core resources</h2>
+    <div class="res-grid" id="res"></div>
+    <p class="note" id="note"></p>
+  </section>
+</div>
+
+<script>
+const CAL = {
+ "eyebrow": "90-day plan · 3–4 hours a day",
+ "title": "AI Engineer in 90 Days",
+ "lede": "From Python and math foundations to transformers, RAG, agents, evals, fine-tuning and production deployment, ending with interview prep and applications. Each day lists the topics to master, what to watch, what to build or solve, and one question you must be able to answer. You finish with 3 deployed projects and a portfolio that gets interviews.",
+ "labels": {
+  "learn": "Topics to master",
+  "watch": "Watch",
+  "do": "Build / solve",
+  "read": "Read",
+  "check": "Can you answer this?",
+  "repos": "GitHub repos"
+ },
+ "types": {
+  "learn": "Learn",
+  "build": "Build",
+  "review": "Review",
+  "mock": "Interview prep",
+  "apply": "Career"
+ },
+ "outcomesTitle": "Job-ready checklist for Day 90",
+ "outcomes": [
+  "3 deployed projects on GitHub with READMEs, eval results and demo videos: a production RAG app, a tool-using agent, and a capstone",
+  "Built a GPT and a BPE tokenizer from scratch and can explain attention, KV cache and the training pipeline",
+  "Can design RAG and agent systems end to end: chunking, hybrid retrieval, reranking, tools, MCP, memory, guardrails",
+  "Run evals properly: golden datasets, error analysis, LLM-as-judge with measured agreement, eval gates in CI",
+  "Fine-tuned a small open model with LoRA/QLoRA and served it with vLLM, with cost and latency numbers",
+  "Shipped with FastAPI, Docker, CI/CD, tracing and cost monitoring",
+  "Passed timed mocks for GenAI system design, LLM theory, Python coding and behavioral rounds",
+  "Resume, LinkedIn and portfolio rewritten; 20+ applications and 10 referral requests sent"
+ ],
+ "phases": [
+  {
+   "name": "Foundations",
+   "range": [
+    1,
+    10
+   ],
+   "goal": "Python for production, NumPy/pandas, the math you actually need (linear algebra, calculus, probability), APIs, SQL and Docker."
+  },
+  {
+   "name": "ML essentials",
+   "range": [
+    11,
+    20
+   ],
+   "goal": "Classical ML well enough to pass fundamentals questions and reason about data, metrics and evaluation. Ends with a deployed model API."
+  },
+  {
+   "name": "Deep learning & transformers",
+   "range": [
+    21,
+    34
+   ],
+   "goal": "Neural nets from scratch, PyTorch, then transformers: build a GPT and tokenizer yourself and understand how LLMs are trained."
+  },
+  {
+   "name": "LLM application engineering",
+   "range": [
+    35,
+    50
+   ],
+   "goal": "APIs, prompting, structured outputs, tool calling, embeddings, vector DBs and RAG from basic to advanced. Project 1 is a production RAG app."
+  },
+  {
+   "name": "Agents & MCP",
+   "range": [
+    51,
+    62
+   ],
+   "goal": "Agent loops, workflow patterns, MCP servers, LangGraph, memory, multi-agent systems and agent evals. Project 2 is a tool-using agent."
+  },
+  {
+   "name": "Evals, fine-tuning & serving",
+   "range": [
+    63,
+    74
+   ],
+   "goal": "Rigorous evaluation, LLMOps, LoRA/QLoRA fine-tuning, preference tuning, inference optimization, GPU math, and security."
+  },
+  {
+   "name": "Production & capstone",
+   "range": [
+    75,
+    83
+   ],
+   "goal": "Production architecture, CI/CD with eval gates, then a 7-day capstone that combines everything and gets shipped publicly."
+  },
+  {
+   "name": "Interviews & applications",
+   "range": [
+    84,
+    90
+   ],
+   "goal": "Portfolio, GenAI system design, LLM theory drills, coding rounds, behavioral stories, and sending applications."
+  }
+ ],
+ "days": [
+  {
+   "t": "learn",
+   "title": "Setup + Python for AI engineers",
+   "learn": [
+    "Python environments with uv or venv; VS Code + Jupyter",
+    "Git and GitHub workflow",
+    "Type hints, dataclasses, comprehensions, generators",
+    "async/await basics"
+   ],
+   "watch": [
+    [
+     "yt:bD05uGo_sVI",
+     "Python Generators · Corey Schafer",
+     "935K views · 1.56M subs"
+    ],
+    [
+     "yt:Qb9s3UiMSTA",
+     "Asyncio in Python – Full Tutorial · Tech With Tim",
+     "400K views · 2.12M subs"
+    ],
+    [
+     "yt:AMdG7IjgSPM",
+     "UV – A Faster All-in-One Package Manager · Corey Schafer",
+     "305K views · 1.56M subs"
+    ]
+   ],
+   "do": [
+    "Create a public GitHub repo 'ai-engineer-90' with a daily log in the README",
+    "Write a typed script that calls a public JSON API, parses it into dataclasses and handles errors",
+    "Solve 5 easy Python problems on LeetCode"
+   ],
+   "check": "When would you use a generator instead of a list, and when does asyncio actually speed things up?",
+   "repos": [
+    [
+     "astral-sh/uv",
+     "https://github.com/astral-sh/uv",
+     "92K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "NumPy & vectorized thinking",
+   "learn": [
+    "ndarrays, shapes, broadcasting",
+    "Vectorization vs Python loops",
+    "Matrix multiply, axis operations, random sampling"
+   ],
+   "watch": [
+    [
+     "yt:QUT1VHiLmmI",
+     "Python NumPy Tutorial for Beginners · freeCodeCamp.org",
+     "2.3M views"
+    ]
+   ],
+   "do": [
+    "Implement cosine similarity, softmax and matrix multiply with and without loops; time both",
+    "Do exercises 1–30 of numpy-100",
+    "Compute top-5 nearest neighbors for 10K random vectors in one vectorized line"
+   ],
+   "read": [
+    [
+     "NumPy: the absolute basics",
+     "https://numpy.org/doc/stable/user/absolute_beginners.html"
+    ]
+   ],
+   "check": "Explain broadcasting rules for shapes (32,1,768) and (1,10,768).",
+   "repos": [
+    [
+     "rougier/numpy-100",
+     "https://github.com/rougier/numpy-100",
+     "14.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Pandas & data wrangling",
+   "learn": [
+    "DataFrames, indexing, groupby, merge/join",
+    "Missing values and dtypes",
+    "Plotting with matplotlib/seaborn"
+   ],
+   "watch": [
+    [
+     "yt:ZyhVh-qRZPA",
+     "Pandas Tutorial (Part 1): Getting Started · Corey Schafer",
+     "1.8M views"
+    ],
+    [
+     "yt:r-uOLxNrNk8",
+     "Data Analysis with Python – Full Course · freeCodeCamp.org",
+     "4.3M views"
+    ]
+   ],
+   "do": [
+    "Full exploratory analysis of a Kaggle dataset (Titanic or a dataset you like)",
+    "Write 10 groupby/merge questions about it and answer them",
+    "Publish the notebook to GitHub"
+   ],
+   "check": "What is the difference between merge, join and concat, and when does apply() hurt performance?"
+  },
+  {
+   "t": "learn",
+   "title": "Linear algebra for ML",
+   "learn": [
+    "Vectors, dot products, norms",
+    "Matrices as linear transformations",
+    "Eigenvectors and SVD intuition",
+    "Embeddings as points in vector space"
+   ],
+   "watch": [
+    [
+     "ytp:PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+     "Essence of Linear Algebra (playlist) · 3Blue1Brown",
+     "8.76M subs"
+    ],
+    [
+     "yt:fNk_zzaMoSs",
+     "Vectors | Chapter 1, Essence of linear algebra · 3Blue1Brown",
+     "13M views"
+    ],
+    [
+     "yt:PFDu9oVAE-g",
+     "Eigenvectors and eigenvalues | Chapter 14 · 3Blue1Brown",
+     "6.5M views"
+    ]
+   ],
+   "do": [
+    "Watch chapters 1–4, 9 and 14 of the playlist",
+    "Implement PCA via SVD in NumPy and project a dataset to 2D",
+    "Write in your own words why the dot product measures similarity"
+   ],
+   "check": "What does it mean geometrically to multiply a vector by a weight matrix in a neural net layer?"
+  },
+  {
+   "t": "learn",
+   "title": "Calculus & gradient descent",
+   "learn": [
+    "Derivatives and partial derivatives",
+    "Chain rule (the heart of backprop)",
+    "Gradients and gradient descent; learning rate"
+   ],
+   "watch": [
+    [
+     "yt:WUvTyaaNkzM",
+     "The essence of calculus · 3Blue1Brown",
+     "12M views"
+    ],
+    [
+     "yt:IHZwWFHWa-w",
+     "Gradient descent, how neural networks learn · 3Blue1Brown",
+     "9.8M views"
+    ]
+   ],
+   "do": [
+    "Implement gradient descent from scratch to fit y = mx + b; plot the loss curve",
+    "Try learning rates 0.001, 0.1 and 1.0 and explain what happens",
+    "Compute the derivative of sigmoid and softmax + cross-entropy by hand"
+   ],
+   "check": "Why does a learning rate that is too high diverge?"
+  },
+  {
+   "t": "learn",
+   "title": "Probability & statistics",
+   "learn": [
+    "Distributions, expectation, variance",
+    "Conditional probability and Bayes' rule",
+    "Maximum likelihood estimation",
+    "Cross-entropy and KL divergence; A/B testing basics"
+   ],
+   "watch": [
+    [
+     "yt:pYxNSUDSFH4",
+     "Probability is not Likelihood · StatQuest",
+     "1.6M views"
+    ],
+    [
+     "yt:XepXtl9YKwc",
+     "Maximum Likelihood, clearly explained · StatQuest",
+     "1.8M views"
+    ],
+    [
+     "yt:HZGCoVF3YvM",
+     "Bayes theorem, the geometry of changing beliefs · 3Blue1Brown",
+     "6M views"
+    ]
+   ],
+   "do": [
+    "Simulate the central limit theorem in NumPy",
+    "Derive cross-entropy loss from maximum likelihood",
+    "Solve 10 probability interview questions"
+   ],
+   "check": "Why is cross-entropy the natural loss for next-token prediction?"
+  },
+  {
+   "t": "build",
+   "title": "Weekend project: a clean data pipeline",
+   "learn": [
+    "Project structure, packaging, config with env vars",
+    "pytest and logging",
+    "Writing a good README"
+   ],
+   "watch": [
+    [
+     "yt:cHYq1MRoyI0",
+     "Pytest Tutorial – How to Test Python Code · freeCodeCamp.org",
+     "385K views · 12M subs"
+    ],
+    [
+     "yt:e9yMYdnSlUA",
+     "5 Tips To Organize Python Code · Tech With Tim",
+     "348K views · 2.12M subs"
+    ]
+   ],
+   "do": [
+    "Build a CLI that downloads a dataset, cleans it, and outputs charts + a summary report",
+    "Add pytest tests and GitHub Actions to run them",
+    "Push with a README that explains how to run it"
+   ],
+   "check": "Could a stranger clone your repo and run it in 5 minutes?"
+  },
+  {
+   "t": "learn",
+   "title": "APIs with FastAPI & async",
+   "learn": [
+    "HTTP and REST fundamentals",
+    "FastAPI routing, dependency injection, Pydantic models",
+    "Async endpoints, background tasks, streaming responses"
+   ],
+   "watch": [
+    [
+     "yt:tLKKmouUams",
+     "FastAPI Course for Beginners · freeCodeCamp.org",
+     "632K views · 12M subs"
+    ],
+    [
+     "yt:7AMjmCTumuo",
+     "FastAPI Tutorial (Part 1): Getting Started · Corey Schafer",
+     "391K views · 1.56M subs"
+    ]
+   ],
+   "do": [
+    "Build a FastAPI service with 3 endpoints and Pydantic validation",
+    "Add a streaming endpoint that yields tokens one at a time",
+    "Call it 100 times concurrently with httpx.AsyncClient and measure"
+   ],
+   "read": [
+    [
+     "FastAPI official tutorial",
+     "https://fastapi.tiangolo.com/tutorial/"
+    ]
+   ],
+   "check": "How does FastAPI use Pydantic, and what happens when a request fails validation?",
+   "repos": [
+    [
+     "fastapi/fastapi",
+     "https://github.com/fastapi/fastapi",
+     "105K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "SQL & Postgres for AI apps",
+   "learn": [
+    "SELECT, JOIN, GROUP BY, window functions",
+    "Indexes and EXPLAIN",
+    "JSONB columns",
+    "pgvector introduction"
+   ],
+   "watch": [
+    [
+     "yt:HXV3zeQKqGY",
+     "SQL Tutorial – Full Database Course for Beginners · freeCodeCamp.org",
+     "21M views"
+    ],
+    [
+     "yt:n2Fluyr3lbc",
+     "PostgreSQL in 100 Seconds · Fireship",
+     "1.3M views"
+    ]
+   ],
+   "do": [
+    "Solve 10 problems from LeetCode SQL 50",
+    "Run Postgres in Docker; store and query JSON documents",
+    "Install pgvector and run a nearest-neighbor query on 1,000 random vectors"
+   ],
+   "check": "Write a query that returns each user's 3 most recent orders using a window function.",
+   "repos": [
+    [
+     "pgvector/pgvector",
+     "https://github.com/pgvector/pgvector",
+     "23.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "review",
+   "title": "Docker + Week 1–2 review",
+   "learn": [
+    "Images, containers, Dockerfiles, layers",
+    "docker compose, volumes, networks",
+    "Git branching and pull requests"
+   ],
+   "watch": [
+    [
+     "yt:3c-iBn73dDE",
+     "Docker Tutorial for Beginners (Full Course) · TechWorld with Nana",
+     "6.6M views"
+    ],
+    [
+     "yt:Gjnup-PuquQ",
+     "Docker in 100 Seconds · Fireship",
+     "1.4M views"
+    ]
+   ],
+   "do": [
+    "Dockerize the Day 8 FastAPI app with Postgres using docker compose",
+    "Write a short LinkedIn or blog post on what you learned in 10 days",
+    "List your 3 weakest topics so far and revisit one"
+   ],
+   "check": "What's the difference between an image and a container, and why do layer order and caching matter?"
+  },
+  {
+   "t": "learn",
+   "title": "ML framing + linear regression",
+   "learn": [
+    "Supervised, unsupervised, reinforcement learning",
+    "Train / validation / test splits",
+    "Loss functions; linear regression; feature scaling"
+   ],
+   "watch": [
+    [
+     "yt:4b4MUYve_U8",
+     "CS229 Lecture 2: Linear Regression and Gradient Descent (Andrew Ng) · Stanford Online",
+     "2.2M views"
+    ],
+    [
+     "yt:nk2CQITm_eo",
+     "Linear Regression, Clearly Explained · StatQuest",
+     "1.6M views"
+    ]
+   ],
+   "do": [
+    "Implement linear regression from scratch, then with scikit-learn, and compare",
+    "Predict house prices on a small dataset; report RMSE",
+    "Explain why you must scale features before gradient descent"
+   ],
+   "check": "Why do we need a separate validation set and a test set?",
+   "repos": [
+    [
+     "scikit-learn/scikit-learn",
+     "https://github.com/scikit-learn/scikit-learn",
+     "68K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Logistic regression & classification metrics",
+   "learn": [
+    "Sigmoid, log loss, decision boundaries",
+    "Accuracy, precision, recall, F1, ROC-AUC, PR-AUC",
+    "Confusion matrix; class imbalance"
+   ],
+   "watch": [
+    [
+     "yt:yIYKR4sgzI8",
+     "Logistic Regression · StatQuest",
+     "2.9M views"
+    ],
+    [
+     "yt:4jRBRDbJemM",
+     "ROC and AUC, Clearly Explained · StatQuest",
+     "2.0M views"
+    ]
+   ],
+   "do": [
+    "Build a spam classifier with TF-IDF + logistic regression",
+    "Report all metrics and plot the ROC curve",
+    "For a fraud model, decide whether to optimize precision or recall and justify it"
+   ],
+   "check": "Your dataset is 99% negative and the model gets 99% accuracy. Is it good?"
+  },
+  {
+   "t": "learn",
+   "title": "Bias-variance, regularization & validation",
+   "learn": [
+    "Overfitting vs underfitting; bias-variance trade-off",
+    "L1 vs L2 regularization",
+    "k-fold cross-validation, data leakage, hyperparameter search"
+   ],
+   "watch": [
+    [
+     "yt:EuBBz3bI-aA",
+     "Machine Learning Fundamentals: Bias and Variance · StatQuest",
+     "1.8M views"
+    ],
+    [
+     "yt:Q81RR3yKn30",
+     "Regularization Part 1: Ridge (L2) Regression · StatQuest",
+     "1.4M views"
+    ],
+    [
+     "yt:NGf0voTMlcs",
+     "Regularization Part 2: Lasso (L1) Regression · StatQuest",
+     "736K views · 1.72M subs"
+    ]
+   ],
+   "do": [
+    "Plot learning curves and diagnose high bias vs high variance",
+    "Run 5-fold CV with a grid search",
+    "Introduce a leakage bug on purpose, then find and fix it"
+   ],
+   "check": "Name three real-world ways data leakage sneaks into a model."
+  },
+  {
+   "t": "build",
+   "title": "Weekend: end-to-end Kaggle project",
+   "learn": [
+    "Feature engineering",
+    "Baselines first, then iterate",
+    "Experiment tracking"
+   ],
+   "watch": [
+    [
+     "yt:p_tpQSY1aTs",
+     "End-to-End Kaggle ML Project with Deployment · Krish Naik",
+     "617K views · 1.53M subs"
+    ],
+    [
+     "yt:_drqJ9SFCgU",
+     "Real Estate Price Prediction Project: Data Cleaning · codebasics",
+     "432K views · 1.59M subs"
+    ]
+   ],
+   "do": [
+    "Complete Kaggle House Prices or Titanic end to end and submit",
+    "Track experiments in a table: feature set, model, CV score",
+    "Write a README with what worked, what didn't, and why"
+   ],
+   "check": "What was your baseline, and how much did each change actually improve it?",
+   "repos": [
+    [
+     "ageron/handson-ml3",
+     "https://github.com/ageron/handson-ml3",
+     "14.5K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Trees, random forests & gradient boosting",
+   "learn": [
+    "Decision trees, Gini and entropy",
+    "Bagging and random forests",
+    "Boosting: XGBoost and LightGBM"
+   ],
+   "watch": [
+    [
+     "yt:_L39rN6gz7Y",
+     "Decision and Classification Trees, Clearly Explained · StatQuest",
+     "1.4M views"
+    ],
+    [
+     "yt:J4Wdy0Wc_xQ",
+     "Random Forests Part 1 · StatQuest",
+     "1.5M views"
+    ],
+    [
+     "yt:3CC4N4z3GJc",
+     "Gradient Boost Part 1: Regression Main Ideas · StatQuest",
+     "1.1M views"
+    ],
+    [
+     "yt:OtD8wVaFm6E",
+     "XGBoost Part 1: Regression · StatQuest",
+     "938K views · 1.72M subs"
+    ]
+   ],
+   "do": [
+    "Compare logistic regression, random forest and XGBoost on a tabular dataset",
+    "Plot feature importances and SHAP values",
+    "Tune XGBoost's learning rate and depth"
+   ],
+   "check": "Why do gradient-boosted trees still beat deep learning on most tabular data?"
+  },
+  {
+   "t": "learn",
+   "title": "Unsupervised learning & similarity",
+   "learn": [
+    "k-means and choosing k",
+    "PCA, t-SNE, UMAP",
+    "Nearest-neighbor search"
+   ],
+   "watch": [
+    [
+     "yt:4b5d3muPQmA",
+     "K-means clustering · StatQuest",
+     "2.3M views"
+    ],
+    [
+     "yt:HMOI_lkzW08",
+     "PCA main ideas in only 5 minutes · StatQuest",
+     "1.7M views"
+    ],
+    [
+     "yt:eN0wFzBA4Sc",
+     "UMAP Dimension Reduction, Main Ideas · StatQuest",
+     "173K views · 1.72M subs"
+    ]
+   ],
+   "do": [
+    "Cluster 5K news headlines using TF-IDF + k-means",
+    "Visualize the clusters with UMAP",
+    "Label each cluster by its top terms"
+   ],
+   "check": "Why can't you trust distances in a t-SNE plot?"
+  },
+  {
+   "t": "learn",
+   "title": "Classic NLP & lexical search",
+   "learn": [
+    "Tokenization, bag-of-words, n-grams",
+    "TF-IDF and BM25",
+    "word2vec and the idea of embeddings"
+   ],
+   "watch": [
+    [
+     "yt:viZrOnJclY0",
+     "Word Embedding and Word2Vec, Clearly Explained · StatQuest",
+     "624K views · 1.72M subs"
+    ]
+   ],
+   "do": [
+    "Implement BM25 search over 1,000 documents",
+    "Train word2vec with gensim and test analogies",
+    "Keep this BM25 code: you will reuse it for hybrid RAG on Day 41"
+   ],
+   "check": "Where does BM25 beat embedding search? Give 2 examples."
+  },
+  {
+   "t": "learn",
+   "title": "ML systems lifecycle",
+   "learn": [
+    "Problem framing and success metrics",
+    "Data collection and labeling",
+    "Offline vs online metrics, A/B tests",
+    "Data drift and monitoring"
+   ],
+   "watch": [
+    [
+     "yt:biqYkVf-a7Y",
+     "MLOps Explained – What It Is and How It Works · TechWorld with Nana",
+     "177K views · 1.5M subs"
+    ],
+    [
+     "yt:OejCJL2EC3k",
+     "What is MLOps? · IBM Technology",
+     "170K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Write a 1-page design doc for a spam detection system",
+    "Define offline metrics, online metrics and guardrail metrics for it",
+    "List 5 ways it could silently degrade in production"
+   ],
+   "read": [
+    "Chip Huyen, Designing Machine Learning Systems: Ch 1–2",
+    [
+     "Rules of Machine Learning (Google)",
+     "https://developers.google.com/machine-learning/guides/rules-of-ml"
+    ]
+   ],
+   "check": "Why can a model improve offline metrics and still lose an A/B test?",
+   "repos": [
+    [
+     "DataTalksClub/mlops-zoomcamp",
+     "https://github.com/DataTalksClub/mlops-zoomcamp",
+     "15.6K stars"
+    ]
+   ]
+  },
+  {
+   "t": "review",
+   "title": "ML fundamentals interview drill",
+   "learn": [
+    "Bias-variance, metrics, regularization, trees, evaluation",
+    "Answering out loud clearly in 60–90 seconds"
+   ],
+   "watch": [
+    [
+     "yt:JxgmHe2NyeY",
+     "Complete Machine Learning in 6 Hours · Krish Naik",
+     "2.4M views"
+    ]
+   ],
+   "do": [
+    "Answer 30 ML fundamentals questions out loud and record yourself",
+    "Turn the ones you fumbled into Anki flashcards",
+    "Read 2 chapters of Chip Huyen's ML interviews book"
+   ],
+   "check": "Explain the precision/recall trade-off and how you would set a decision threshold.",
+   "repos": [
+    [
+     "khangich/machine-learning-interview",
+     "https://github.com/khangich/machine-learning-interview",
+     "12.9K stars"
+    ],
+    [
+     "alexeygrigorev/data-science-interviews",
+     "https://github.com/alexeygrigorev/data-science-interviews",
+     "10.2K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Mini-project: ML model as an API",
+   "learn": [
+    "Model serialization",
+    "Serving behind FastAPI",
+    "Deploying to a free host"
+   ],
+   "watch": [
+    [
+     "yt:pg19Z8LL06w",
+     "Docker Crash Course for Absolute Beginners · TechWorld with Nana",
+     "3.1M views"
+    ]
+   ],
+   "do": [
+    "Train a classifier, serve it with FastAPI (/predict and /health), Dockerize it",
+    "Deploy to Hugging Face Spaces, Render or Fly.io",
+    "Add input validation and basic request logging"
+   ],
+   "check": "Is your model live at a public URL that anyone can call?"
+  },
+  {
+   "t": "learn",
+   "title": "Neural networks from first principles",
+   "learn": [
+    "Neurons, layers, activation functions",
+    "Forward pass and loss",
+    "Backpropagation intuition"
+   ],
+   "watch": [
+    [
+     "ytp:PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+     "Neural Networks (playlist) · 3Blue1Brown",
+     "8.76M subs"
+    ],
+    [
+     "yt:aircAruvnKk",
+     "But what is a neural network? · 3Blue1Brown",
+     "25M views"
+    ],
+    [
+     "yt:Ilg3gGewQ5U",
+     "Backpropagation, intuitively · 3Blue1Brown",
+     "6.4M views"
+    ],
+    [
+     "yt:tIeHLnjs5U8",
+     "Backpropagation calculus · 3Blue1Brown",
+     "4.0M views"
+    ]
+   ],
+   "do": [
+    "Watch chapters 1–4 of the playlist",
+    "Draw backprop for a 2-layer network by hand on paper",
+    "Write a 2-layer net in pure NumPy to classify a toy dataset"
+   ],
+   "check": "Why do we need non-linear activation functions at all?"
+  },
+  {
+   "t": "build",
+   "title": "Build micrograd: autograd from scratch",
+   "learn": [
+    "Computational graphs",
+    "Automatic differentiation",
+    "Training loop: zero grad, forward, backward, step"
+   ],
+   "watch": [
+    [
+     "yt:VMj-3S1tku0",
+     "Building micrograd: intro to neural networks and backpropagation · Andrej Karpathy",
+     "4.5M views"
+    ]
+   ],
+   "do": [
+    "Code along with the entire video",
+    "Train a small MLP on the moons dataset with your micrograd",
+    "Add a tanh and a ReLU op yourself"
+   ],
+   "check": "How does the gradient flow through an addition node vs a multiplication node?",
+   "repos": [
+    [
+     "karpathy/micrograd",
+     "https://github.com/karpathy/micrograd",
+     "19K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "PyTorch fundamentals",
+   "learn": [
+    "Tensors and autograd",
+    "nn.Module, DataLoader, optimizers (SGD, Adam)",
+    "Writing the training loop; GPU usage"
+   ],
+   "watch": [
+    [
+     "yt:V_xro1bcAuA",
+     "PyTorch for Deep Learning & Machine Learning – Full Course · freeCodeCamp.org",
+     "3.7M views"
+    ],
+    [
+     "yt:ORMx45xqWkA",
+     "PyTorch in 100 Seconds · Fireship",
+     "1.4M views"
+    ]
+   ],
+   "do": [
+    "Train an MNIST MLP to at least 97% accuracy, writing the loop yourself",
+    "Move it to a GPU on Google Colab",
+    "Save and reload the model checkpoint"
+   ],
+   "read": [
+    [
+     "PyTorch: Learn the Basics",
+     "https://pytorch.org/tutorials/beginner/basics/intro.html"
+    ]
+   ],
+   "check": "What does optimizer.zero_grad() do and what breaks if you forget it?",
+   "repos": [
+    [
+     "mrdbourke/pytorch-deep-learning",
+     "https://github.com/mrdbourke/pytorch-deep-learning",
+     "19.4K stars"
+    ],
+    [
+     "pytorch/pytorch",
+     "https://github.com/pytorch/pytorch",
+     "106K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Training deep nets well",
+   "learn": [
+    "Weight initialization",
+    "BatchNorm vs LayerNorm, dropout",
+    "Learning-rate schedules and warmup",
+    "Mixed precision"
+   ],
+   "watch": [
+    [
+     "yt:PaCmpygFfXo",
+     "Building makemore Part 1: bigrams · Andrej Karpathy",
+     "1.3M views"
+    ],
+    [
+     "yt:P6sfmUTpUmc",
+     "Building makemore Part 3: Activations, Gradients, BatchNorm · Andrej Karpathy",
+     "573K views · 1.77M subs"
+    ]
+   ],
+   "do": [
+    "Code along makemore Part 1",
+    "Read Karpathy's recipe and apply 3 of its steps to your MNIST model",
+    "Plot activation statistics before and after adding normalization"
+   ],
+   "read": [
+    [
+     "A Recipe for Training Neural Networks · Karpathy",
+     "http://karpathy.github.io/2019/04/25/recipe/"
+    ]
+   ],
+   "check": "Why do transformers use LayerNorm instead of BatchNorm?",
+   "repos": [
+    [
+     "karpathy/nn-zero-to-hero",
+     "https://github.com/karpathy/nn-zero-to-hero",
+     "25.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "CNNs & transfer learning (quick tour)",
+   "learn": [
+    "Convolutions and pooling",
+    "ResNets and skip connections",
+    "Transfer learning and fine-tuning pretrained models"
+   ],
+   "watch": [
+    [
+     "yt:KuXjwB4LzSA",
+     "But what is a convolution? · 3Blue1Brown",
+     "3.8M views"
+    ],
+    [
+     "yt:QzY57FaENXg",
+     "What are Convolutional Neural Networks (CNNs)? · IBM Technology",
+     "949K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Fine-tune a pretrained ResNet-18 on a small image dataset with torchvision",
+    "Compare training from scratch vs fine-tuning",
+    "Write 3 sentences on why residual connections matter (they appear again in transformers)"
+   ],
+   "check": "Why does transfer learning work with so little data?"
+  },
+  {
+   "t": "learn",
+   "title": "Sequence models → why attention",
+   "learn": [
+    "RNNs and LSTMs",
+    "Vanishing gradients",
+    "Seq2seq and the original attention mechanism"
+   ],
+   "watch": [
+    [
+     "yt:AsNTP8Kwu80",
+     "Recurrent Neural Networks (RNNs), Clearly Explained · StatQuest",
+     "1.1M views"
+    ],
+    [
+     "yt:YCzL96nL7j0",
+     "Long Short-Term Memory (LSTM), Clearly Explained · StatQuest",
+     "1.1M views"
+    ],
+    [
+     "yt:PSs6nxngL6k",
+     "Attention for Neural Networks, Clearly Explained · StatQuest",
+     "483K views · 1.72M subs"
+    ],
+    [
+     "yt:TCH_1BHY58I",
+     "Building makemore Part 2: MLP · Andrej Karpathy",
+     "617K views · 1.77M subs"
+    ]
+   ],
+   "do": [
+    "Code along Karpathy makemore Part 2 (MLP)",
+    "Explain in writing why RNNs can't parallelize across time steps",
+    "Sketch how attention lets the decoder look back at every input token"
+   ],
+   "check": "What problem does attention solve that LSTMs struggle with?"
+  },
+  {
+   "t": "learn",
+   "title": "The transformer architecture",
+   "learn": [
+    "Self-attention: queries, keys, values",
+    "Multi-head attention, positional encodings",
+    "Residual connections + LayerNorm",
+    "Decoder-only vs encoder-only vs encoder-decoder"
+   ],
+   "watch": [
+    [
+     "yt:wjZofJX0v4M",
+     "Transformers, the tech behind LLMs · 3Blue1Brown",
+     "11.7M views"
+    ],
+    [
+     "yt:eMlx5fFNoYc",
+     "Attention in transformers, step-by-step · 3Blue1Brown",
+     "4.9M views"
+    ],
+    [
+     "yt:zxQyTK8quyY",
+     "Transformer Neural Networks, Clearly Explained · StatQuest",
+     "1.2M views"
+    ]
+   ],
+   "do": [
+    "Compute scaled dot-product attention by hand in NumPy for 3 tokens",
+    "Draw a decoder block from memory",
+    "Read the Illustrated Transformer end to end"
+   ],
+   "read": [
+    [
+     "The Illustrated Transformer · Jay Alammar",
+     "https://jalammar.github.io/illustrated-transformer/"
+    ],
+    [
+     "Attention Is All You Need (paper)",
+     "https://arxiv.org/abs/1706.03762"
+    ]
+   ],
+   "check": "Why divide by √d_k, and what does the causal mask do?"
+  },
+  {
+   "t": "build",
+   "title": "Build a GPT from scratch, part 1",
+   "learn": [
+    "Bigram language model baseline",
+    "A single self-attention head",
+    "Batching and context length"
+   ],
+   "watch": [
+    [
+     "yt:kCc8FmEb1nY",
+     "Let's build GPT: from scratch, in code, spelled out · Andrej Karpathy",
+     "8.3M views"
+    ]
+   ],
+   "do": [
+    "Code along the first half: data loading → bigram model → one attention head",
+    "Commit your code with notes in comments",
+    "Train on tiny Shakespeare and save sample output"
+   ],
+   "check": "What is the shape of every tensor in your attention head?",
+   "repos": [
+    [
+     "karpathy/nanoGPT",
+     "https://github.com/karpathy/nanoGPT",
+     "64.8K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Build a GPT from scratch, part 2",
+   "learn": [
+    "Multi-head attention and feed-forward layers",
+    "Residuals, LayerNorm, dropout",
+    "Scaling up the model"
+   ],
+   "watch": [
+    [
+     "yt:kCc8FmEb1nY",
+     "Let's build GPT: from scratch (second half) · Andrej Karpathy",
+     "8.3M views"
+    ]
+   ],
+   "do": [
+    "Finish the full transformer and train it",
+    "Change n_layer, n_head and n_embd and record validation loss",
+    "Push the repo with a README showing samples and loss curves"
+   ],
+   "check": "Explain every line of your Block class without looking at the video.",
+   "repos": [
+    [
+     "karpathy/nanoGPT",
+     "https://github.com/karpathy/nanoGPT",
+     "64.8K stars"
+    ],
+    [
+     "rasbt/LLMs-from-scratch",
+     "https://github.com/rasbt/LLMs-from-scratch",
+     "108K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Tokenization",
+   "learn": [
+    "Byte-pair encoding (BPE)",
+    "Vocabulary size trade-offs",
+    "Special tokens and chat templates",
+    "Why tokenization causes odd LLM behavior"
+   ],
+   "watch": [
+    [
+     "yt:zduSFxRajkE",
+     "Let's build the GPT Tokenizer · Andrej Karpathy",
+     "1.3M views"
+    ]
+   ],
+   "do": [
+    "Implement BPE training and encode/decode from scratch",
+    "Compare your tokenizer's output to tiktoken",
+    "Count tokens for the same text in English, Hindi and code"
+   ],
+   "check": "Why do LLMs struggle to count letters in a word or reverse a string?",
+   "repos": [
+    [
+     "karpathy/minbpe",
+     "https://github.com/karpathy/minbpe",
+     "11K stars"
+    ],
+    [
+     "openai/tiktoken",
+     "https://github.com/openai/tiktoken",
+     "19.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "How LLMs are trained: pretraining → SFT → RLHF",
+   "learn": [
+    "Pretraining data and scaling laws",
+    "Supervised fine-tuning / instruction tuning",
+    "RLHF with reward models; DPO",
+    "Reasoning models and RL with verifiable rewards"
+   ],
+   "watch": [
+    [
+     "yt:7xTGNNLPyMI",
+     "Deep Dive into LLMs like ChatGPT · Andrej Karpathy",
+     "10.5M views"
+    ],
+    [
+     "yt:zjkBMFhNj_g",
+     "Intro to Large Language Models · Andrej Karpathy",
+     "4.4M views"
+    ]
+   ],
+   "do": [
+    "Write a 1-page explainer of the full LLM training pipeline",
+    "Draw a diagram: base model → SFT model → RLHF model",
+    "List 3 behaviors that come from each stage"
+   ],
+   "read": [
+    [
+     "InstructGPT paper",
+     "https://arxiv.org/abs/2203.02155"
+    ],
+    [
+     "DPO paper (skim)",
+     "https://arxiv.org/abs/2305.18290"
+    ]
+   ],
+   "check": "What's the difference between a base model and an instruct model, and why does it matter for prompting?"
+  },
+  {
+   "t": "learn",
+   "title": "Embeddings & sentence transformers",
+   "learn": [
+    "Contextual embeddings and BERT",
+    "Sentence-transformers and contrastive training",
+    "Similarity metrics; the MTEB leaderboard"
+   ],
+   "watch": [
+    [
+     "yt:GDN649X_acE",
+     "Encoder-Only Transformers (like BERT) for RAG · StatQuest",
+     "126K views · 1.72M subs"
+    ],
+    [
+     "yt:wgfSDrqYMJ4",
+     "What are Word Embeddings? · IBM Technology",
+     "308K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Embed 1,000 sentences with a sentence-transformers model",
+    "Build semantic search with cosine similarity",
+    "Compare results with your Day 17 BM25 search on 10 queries"
+   ],
+   "read": [
+    [
+     "Hugging Face LLM Course",
+     "https://huggingface.co/learn/llm-course"
+    ]
+   ],
+   "check": "Why can't you just average GPT token embeddings and get good sentence embeddings?",
+   "repos": [
+    [
+     "huggingface/sentence-transformers",
+     "https://github.com/huggingface/sentence-transformers",
+     "19.3K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "The Hugging Face ecosystem & local models",
+   "learn": [
+    "transformers pipelines, AutoModel, AutoTokenizer",
+    "datasets library and the Hub",
+    "Decoding: greedy, temperature, top-k, top-p",
+    "Running models locally with Ollama"
+   ],
+   "watch": [
+    [
+     "yt:UtSSMs6ObqY",
+     "Learn Ollama in 15 Minutes · Tech With Tim",
+     "1.35M views"
+    ],
+    [
+     "yt:edIHPoWgIKU",
+     "Local AI Explained: How to Run AI Models on Your Computer · Tech With Tim",
+     "1.1M views"
+    ]
+   ],
+   "do": [
+    "Run a 1–3B open model locally with transformers and with Ollama",
+    "Generate the same prompt at temperature 0, 0.7 and 1.5 and compare",
+    "Try top-p 0.9 vs top-k 40 and write down what changed"
+   ],
+   "check": "What exactly do temperature and top-p do to the probability distribution?",
+   "repos": [
+    [
+     "huggingface/transformers",
+     "https://github.com/huggingface/transformers",
+     "169K stars"
+    ],
+    [
+     "ollama/ollama",
+     "https://github.com/ollama/ollama",
+     "187K stars"
+    ]
+   ]
+  },
+  {
+   "t": "review",
+   "title": "Checkpoint: transformer interview drill",
+   "learn": [
+    "Attention complexity and the KV cache",
+    "Causal masking, positional encodings (RoPE)",
+    "Training pipeline recap"
+   ],
+   "watch": [
+    [
+     "yt:l8pRSuU81PU",
+     "Let's reproduce GPT-2 (124M) (optional, long) · Andrej Karpathy",
+     "1.2M views"
+    ]
+   ],
+   "do": [
+    "Answer 20 deep-learning interview questions out loud",
+    "Explain the KV cache on a whiteboard in 2 minutes",
+    "Write a short blog post: 'What I learned building a GPT from scratch'"
+   ],
+   "check": "Why is attention O(n²) in sequence length, and what does the KV cache save at inference?",
+   "repos": [
+    [
+     "mlabonne/llm-course",
+     "https://github.com/mlabonne/llm-course",
+     "85K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Working with LLM APIs",
+   "learn": [
+    "Messages format and system prompts",
+    "Tokens, context windows and pricing",
+    "Streaming, rate limits, retries with backoff",
+    "Provider differences (Anthropic, OpenAI, Gemini, open models)"
+   ],
+   "watch": [
+    [
+     "yt:EWvNQjAaOHw",
+     "How I use LLMs · Andrej Karpathy",
+     "2.9M views"
+    ],
+    [
+     "yt:5sLYAQS9sWQ",
+     "How Large Language Models Work · IBM Technology",
+     "1.75M views"
+    ]
+   ],
+   "do": [
+    "Build a CLI chatbot with streaming that supports two providers behind one interface",
+    "Log input/output tokens and cost per request",
+    "Add retry with exponential backoff for 429 and 5xx errors"
+   ],
+   "read": [
+    [
+     "Claude API docs",
+     "https://docs.claude.com"
+    ],
+    [
+     "OpenAI API docs",
+     "https://platform.openai.com/docs"
+    ]
+   ],
+   "check": "How do you estimate the monthly cost of an app doing 50K requests/day at 2K tokens each?",
+   "repos": [
+    [
+     "anthropics/claude-cookbooks",
+     "https://github.com/anthropics/claude-cookbooks",
+     "54.7K stars"
+    ],
+    [
+     "openai/openai-cookbook",
+     "https://github.com/openai/openai-cookbook",
+     "77K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Prompt engineering",
+   "learn": [
+    "Clear, specific instructions and roles",
+    "Few-shot examples",
+    "Chain-of-thought and step-by-step reasoning",
+    "XML tags/delimiters, prompt chaining, prefilling"
+   ],
+   "watch": [
+    [
+     "yt:_ZvnD73m40o",
+     "Prompt Engineering Tutorial – Master LLM Responses · freeCodeCamp.org",
+     "2.9M views"
+    ],
+    [
+     "yt:p09yRj47kNM",
+     "Google's 9 Hour AI Prompt Engineering Course in 20 Minutes · Tina Huang",
+     "2.3M views"
+    ]
+   ],
+   "do": [
+    "Complete chapters 1–6 of Anthropic's interactive prompt tutorial",
+    "Write a prompt that extracts fields from 20 messy emails at 95%+ accuracy",
+    "Version your prompts in git and track accuracy for each version"
+   ],
+   "read": [
+    [
+     "Prompt Engineering Guide",
+     "https://www.promptingguide.ai"
+    ]
+   ],
+   "check": "Your prompt works 80% of the time. What's your process to get to 95%?",
+   "repos": [
+    [
+     "anthropics/prompt-eng-interactive-tutorial",
+     "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+     "39.4K stars"
+    ],
+    [
+     "dair-ai/Prompt-Engineering-Guide",
+     "https://github.com/dair-ai/Prompt-Engineering-Guide",
+     "80K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Structured outputs & tool calling",
+   "learn": [
+    "JSON mode and schema-constrained outputs",
+    "Pydantic validation and retry on failure",
+    "Tool/function calling request-response flow",
+    "The Instructor library"
+   ],
+   "watch": [
+    [
+     "yt:h8gMhXYAv1k",
+     "What is Tool Calling? Connecting LLMs to Your Data · IBM Technology",
+     "67K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Build an invoice extractor that returns a validated Pydantic model",
+    "Add two tools (weather lookup + calculator) using native tool calling",
+    "Handle the case where the model calls a tool with invalid arguments"
+   ],
+   "check": "Walk through every message in a tool-calling round trip, including the tool result.",
+   "repos": [
+    [
+     "567-labs/instructor",
+     "https://github.com/567-labs/instructor",
+     "14.1K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Context engineering & long context",
+   "learn": [
+    "Context window budgeting",
+    "Lost-in-the-middle effect",
+    "Summarization and compaction for long chats",
+    "Prompt caching"
+   ],
+   "watch": [
+    [
+     "yt:BBPQYtR7oUk",
+     "Context engineering explained · Google Cloud Tech",
+     "178K views · 1.47M subs"
+    ],
+    [
+     "yt:BwXremQ-i6I",
+     "Context Engineering for AI Agents: 4 Failure Modes · IBM Technology",
+     "350K views · 1.84M subs"
+    ],
+    [
+     "yt:u57EnkQaUTY",
+     "What is Prompt Caching? · IBM Technology",
+     "129K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Add conversation memory with a rolling summary to your chatbot",
+    "Enable prompt caching and measure cost and latency savings",
+    "Test retrieval of a fact placed at the start, middle and end of a long prompt"
+   ],
+   "read": [
+    [
+     "Lost in the Middle (paper)",
+     "https://arxiv.org/abs/2307.03172"
+    ],
+    [
+     "Effective context engineering for AI agents · Anthropic",
+     "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    ]
+   ],
+   "check": "What goes in the context window for a support bot, and in what order?"
+  },
+  {
+   "t": "learn",
+   "title": "Vector databases",
+   "learn": [
+    "Approximate nearest neighbor: HNSW, IVF",
+    "Distance metrics",
+    "pgvector, Chroma, Qdrant, Pinecone",
+    "Metadata filtering"
+   ],
+   "watch": [
+    [
+     "yt:gl1r1XV0SLw",
+     "What is a Vector Database? · IBM Technology",
+     "1.0M views"
+    ],
+    [
+     "yt:klTvEwg3oJ4",
+     "Vector databases are so hot right now. WTF are they? · Fireship",
+     "1.1M views"
+    ]
+   ],
+   "do": [
+    "Index 10K text chunks in pgvector and in Qdrant or Chroma",
+    "Compare query latency and recall@10 vs exact search",
+    "Add a metadata filter (e.g. date or source)"
+   ],
+   "check": "What does HNSW trade away to get fast search, and which parameters control it?",
+   "repos": [
+    [
+     "qdrant/qdrant",
+     "https://github.com/qdrant/qdrant",
+     "35.6K stars"
+    ],
+    [
+     "chroma-core/chroma",
+     "https://github.com/chroma-core/chroma",
+     "29.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "RAG fundamentals",
+   "learn": [
+    "Pipeline: load → chunk → embed → index → retrieve → generate",
+    "Chunking strategies: fixed, recursive, semantic",
+    "Grounding answers and citing sources"
+   ],
+   "watch": [
+    [
+     "yt:sVcwVQRHIc8",
+     "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer · freeCodeCamp.org",
+     "1.8M views"
+    ],
+    [
+     "yt:T-D1OfcDW1M",
+     "What is Retrieval-Augmented Generation (RAG)? · IBM Technology",
+     "2.1M views"
+    ]
+   ],
+   "do": [
+    "Build naive RAG over a folder of PDFs in plain Python, no framework",
+    "Return citations with page numbers",
+    "Try 3 chunk sizes and compare answer quality on 10 questions"
+   ],
+   "read": [
+    [
+     "RAG paper (Lewis et al.)",
+     "https://arxiv.org/abs/2005.11401"
+    ]
+   ],
+   "check": "When does RAG fail even though the answer is in the documents?",
+   "repos": [
+    [
+     "NirDiamant/RAG_Techniques",
+     "https://github.com/NirDiamant/RAG_Techniques",
+     "30.4K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Advanced RAG",
+   "learn": [
+    "Hybrid search (BM25 + vectors) with reciprocal rank fusion",
+    "Rerankers (cross-encoders)",
+    "Query rewriting, HyDE, multi-query",
+    "Parent-document retrieval and contextual retrieval"
+   ],
+   "watch": [
+    [
+     "yt:sGvXO7CVwc0",
+     "Advanced RAG techniques for developers · Google Cloud Tech",
+     "101K views · 1.47M subs"
+    ],
+    [
+     "yt:r0Dciuq0knU",
+     "Top 3 RAG Retrieval Strategies: Sparse, Dense & Hybrid · IBM Technology",
+     "51K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Add hybrid search and a reranker to your Day 40 RAG",
+    "Measure hit-rate@5 before and after",
+    "Implement contextual retrieval (prepend chunk context) and compare"
+   ],
+   "read": [
+    [
+     "Introducing Contextual Retrieval · Anthropic",
+     "https://www.anthropic.com/news/contextual-retrieval"
+    ]
+   ],
+   "check": "Why is a cross-encoder more accurate than a bi-encoder, and why don't you use it for first-stage retrieval?",
+   "repos": [
+    [
+     "NirDiamant/RAG_Techniques",
+     "https://github.com/NirDiamant/RAG_Techniques",
+     "30.4K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Evaluating RAG",
+   "learn": [
+    "Retrieval metrics: recall@k, MRR, nDCG",
+    "Generation metrics: faithfulness, answer relevance",
+    "Golden datasets; LLM-as-judge; RAGAS"
+   ],
+   "watch": [
+    [
+     "yt:trfUBIDeI1Y",
+     "LLM as a Judge: Scaling AI Evaluation Strategies · IBM Technology",
+     "63K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Create a 50-question golden dataset for your RAG",
+    "Score retrieval and generation separately",
+    "Find the top 3 failure types and fix them"
+   ],
+   "read": [
+    [
+     "Your AI Product Needs Evals · Hamel Husain",
+     "https://hamel.dev/blog/posts/evals/"
+    ],
+    [
+     "RAGAS docs",
+     "https://docs.ragas.io"
+    ]
+   ],
+   "check": "Answers are wrong. How do you tell whether retrieval or generation is the problem?",
+   "repos": [
+    [
+     "vibrantlabsai/ragas",
+     "https://github.com/vibrantlabsai/ragas",
+     "16.3K stars"
+    ],
+    [
+     "confident-ai/deepeval",
+     "https://github.com/confident-ai/deepeval",
+     "19.5K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Project 1: production RAG app (design + ingestion)",
+   "learn": [
+    "Writing a technical design doc",
+    "Ingestion pipelines and incremental updates"
+   ],
+   "do": [
+    "Pick a real domain: public company docs, SEC filings, research papers or legal texts",
+    "Write a design doc: users, requirements, architecture, eval plan",
+    "Build the ingestion pipeline with parsing, chunking, embeddings and metadata"
+   ],
+   "check": "Does your design doc say how you'll measure success?",
+   "repos": [
+    [
+     "Shubhamsaboo/awesome-llm-apps",
+     "https://github.com/Shubhamsaboo/awesome-llm-apps",
+     "145K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Project 1: backend + retrieval",
+   "learn": [
+    "Serving RAG behind an API",
+    "Streaming answers with citations"
+   ],
+   "do": [
+    "FastAPI backend with a streaming /ask endpoint",
+    "Hybrid retrieval + reranking + citations",
+    "Add your golden-set eval as a script you can run any time"
+   ],
+   "check": "What are your current hit-rate@5 and faithfulness scores?"
+  },
+  {
+   "t": "build",
+   "title": "Project 1: UI, deploy, demo",
+   "learn": [
+    "Simple UIs with Streamlit or Next.js",
+    "Deploying a containerized app"
+   ],
+   "do": [
+    "Build a UI with chat, sources panel and feedback buttons",
+    "Dockerize and deploy publicly",
+    "Record a 2-minute demo and write a README with architecture diagram and eval numbers"
+   ],
+   "check": "Can a recruiter understand what you built and how well it works from the README alone?"
+  },
+  {
+   "t": "learn",
+   "title": "LLM frameworks: when and why",
+   "learn": [
+    "LangChain, LlamaIndex, DSPy, Vercel AI SDK",
+    "Framework vs raw SDK trade-offs",
+    "Abstractions that help vs ones that hide bugs"
+   ],
+   "watch": [
+    [
+     "yt:lG7Uxts9SXs",
+     "LangChain Crash Course for Beginners · freeCodeCamp.org",
+     "291K views · 12M subs"
+    ],
+    [
+     "yt:-cKUW6n8hBU",
+     "DSPy: The End of Prompt Engineering · AI Engineer",
+     "52K views · 1.02M subs"
+    ]
+   ],
+   "do": [
+    "Re-implement Project 1's retrieval in LlamaIndex",
+    "Write a pros/cons note comparing it with your raw version",
+    "Try one DSPy optimizer on a small classification prompt"
+   ],
+   "check": "In an interview, how would you justify using or not using LangChain?",
+   "repos": [
+    [
+     "langchain-ai/langchain",
+     "https://github.com/langchain-ai/langchain",
+     "150K stars"
+    ],
+    [
+     "run-llama/llama_index",
+     "https://github.com/run-llama/llama_index",
+     "52.9K stars"
+    ],
+    [
+     "stanfordnlp/dspy",
+     "https://github.com/stanfordnlp/dspy",
+     "39K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Multimodal & document AI",
+   "learn": [
+    "Vision-language models",
+    "OCR vs VLM-based PDF and table parsing",
+    "Speech: Whisper transcription; TTS",
+    "Image generation basics"
+   ],
+   "watch": [
+    [
+     "yt:J51oZYcNvP8",
+     "What is Multimodal AI? · IBM Technology",
+     "56K views · 1.84M subs"
+    ],
+    [
+     "yt:ABFqbY_rmEk",
+     "How to Install & Use Whisper AI Voice to Text · Kevin Stratvert",
+     "810K views · 4.5M subs"
+    ]
+   ],
+   "do": [
+    "Extract tables from scanned PDFs using a vision model",
+    "Transcribe and summarize a podcast episode with Whisper + an LLM",
+    "Add image or PDF-page understanding to Project 1"
+   ],
+   "check": "When would you use a VLM over traditional OCR for document parsing?",
+   "repos": [
+    [
+     "openai/whisper",
+     "https://github.com/openai/whisper",
+     "113K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Reasoning models & test-time compute",
+   "learn": [
+    "Chain-of-thought and self-consistency",
+    "Reasoning models and extended thinking",
+    "When reasoning helps and when it only adds latency and cost"
+   ],
+   "watch": [
+    [
+     "yt:kv8frWeKoeo",
+     "DeepSeek R1 Explained · AI with Alex",
+     "1.3M views"
+    ],
+    [
+     "yt:enLbj0igyx4",
+     "What Are Large Reasoning Models? · IBM Technology",
+     "167K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Benchmark a fast model vs a reasoning model on 20 math/logic tasks",
+    "Record accuracy, latency and cost for each",
+    "Write a model-selection guideline from the results"
+   ],
+   "read": [
+    [
+     "Chain-of-Thought Prompting (paper)",
+     "https://arxiv.org/abs/2201.11903"
+    ],
+    [
+     "DeepSeek-R1 (paper)",
+     "https://arxiv.org/abs/2501.12948"
+    ]
+   ],
+   "check": "Which tasks in your product would you route to a reasoning model?"
+  },
+  {
+   "t": "learn",
+   "title": "Cost, latency & model routing",
+   "learn": [
+    "Model routing and cascades",
+    "Exact and semantic caching",
+    "Batching and streaming UX",
+    "Token budgeting"
+   ],
+   "watch": [
+    [
+     "yt:u57EnkQaUTY",
+     "What is Prompt Caching? Optimize LLM Latency · IBM Technology",
+     "129K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Add a semantic cache and a cheap-model-first router to Project 1",
+    "Measure p50/p95 latency and cost per 1,000 queries before and after",
+    "Add the numbers to your README"
+   ],
+   "check": "How do you keep a semantic cache from returning a wrong answer for a slightly different question?"
+  },
+  {
+   "t": "review",
+   "title": "Checkpoint: LLM application engineering",
+   "learn": [
+    "RAG vs fine-tuning vs long context",
+    "Designing retrieval at scale"
+   ],
+   "watch": [
+    [
+     "yt:zYGDpG-pTho",
+     "RAG vs Fine-Tuning vs Prompt Engineering · IBM Technology",
+     "746K views · 1.84M subs"
+    ],
+    [
+     "yt:UabBYexBD4k",
+     "Is RAG Still Needed? Choosing the Best Approach for LLMs · IBM Technology",
+     "1.1M views"
+    ]
+   ],
+   "do": [
+    "Whiteboard in 45 minutes: a RAG system over 10M enterprise documents with permissions",
+    "Answer: RAG vs fine-tuning vs long context, with examples",
+    "Post about Project 1 on LinkedIn with your demo video"
+   ],
+   "check": "How do you enforce document-level access control in RAG?"
+  },
+  {
+   "t": "learn",
+   "title": "What agents really are",
+   "learn": [
+    "Workflows vs agents",
+    "The augmented LLM: retrieval + tools + memory",
+    "Patterns: prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer"
+   ],
+   "watch": [
+    [
+     "yt:D7_ipDqhtwk",
+     "How We Build Effective Agents (Barry Zhang, Anthropic) · AI Engineer",
+     "592K views · 1.02M subs"
+    ],
+    [
+     "yt:FwOTs4UxQS4",
+     "AI Agents, Clearly Explained · Jeff Su",
+     "5.7M views"
+    ]
+   ],
+   "do": [
+    "Implement each of the 5 workflow patterns in under 50 lines each",
+    "Write when you would use each one",
+    "Decide which pattern fits a 'research a company and write a brief' task"
+   ],
+   "read": [
+    [
+     "Building effective agents · Anthropic",
+     "https://www.anthropic.com/engineering/building-effective-agents"
+    ],
+    [
+     "LLM Powered Autonomous Agents · Lilian Weng",
+     "https://lilianweng.github.io/posts/2023-06-23-agent/"
+    ]
+   ],
+   "check": "When is a fixed workflow better than an autonomous agent?",
+   "repos": [
+    [
+     "microsoft/ai-agents-for-beginners",
+     "https://github.com/microsoft/ai-agents-for-beginners",
+     "79.8K stars"
+    ],
+    [
+     "NirDiamant/GenAI_Agents",
+     "https://github.com/NirDiamant/GenAI_Agents",
+     "25K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "An agent loop from scratch",
+   "learn": [
+    "ReAct: reason + act",
+    "Tool schemas and descriptions",
+    "Stop conditions, max steps, error recovery"
+   ],
+   "watch": [
+    [
+     "yt:bTMPwUgLZf0",
+     "Build an AI Agent From Scratch in Python · Tech With Tim",
+     "1.0M views"
+    ],
+    [
+     "yt:F8NKVhkZZWI",
+     "What are AI Agents? · IBM Technology",
+     "1.8M views"
+    ]
+   ],
+   "do": [
+    "Build an agent with web-search, Python-exec and file tools using only the raw API",
+    "Log every step: thought, tool call, result",
+    "Make it recover when a tool throws an error"
+   ],
+   "read": [
+    [
+     "ReAct (paper)",
+     "https://arxiv.org/abs/2210.03629"
+    ]
+   ],
+   "check": "What are the 3 most common ways your agent loop failed, and how did you fix them?"
+  },
+  {
+   "t": "learn",
+   "title": "MCP: Model Context Protocol",
+   "learn": [
+    "Hosts, clients and servers",
+    "Tools, resources and prompts",
+    "stdio vs streamable HTTP transport; auth"
+   ],
+   "watch": [
+    [
+     "yt:7j1t3UZA1TY",
+     "MCP vs API: Simplifying AI Agent Integration · IBM Technology",
+     "1.3M views"
+    ],
+    [
+     "yt:HyzlYwjoXOQ",
+     "Claude's Model Context Protocol is here... Let's test it · Fireship",
+     "1.4M views"
+    ],
+    [
+     "yt:DosHnyq78xY",
+     "Intro to MCP Servers – Model Context Protocol with Python · freeCodeCamp.org",
+     "127K views · 12M subs"
+    ]
+   ],
+   "do": [
+    "Build an MCP server that exposes Project 1's search as a tool",
+    "Connect it to Claude Desktop or Claude Code and use it",
+    "Add a resource and a prompt to the server"
+   ],
+   "read": [
+    [
+     "Model Context Protocol docs",
+     "https://modelcontextprotocol.io"
+    ]
+   ],
+   "check": "What problem does MCP solve compared to defining tools inside each app?",
+   "repos": [
+    [
+     "modelcontextprotocol/servers",
+     "https://github.com/modelcontextprotocol/servers",
+     "92K stars"
+    ],
+    [
+     "modelcontextprotocol/python-sdk",
+     "https://github.com/modelcontextprotocol/python-sdk",
+     "24.9K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "LangGraph & stateful agents",
+   "learn": [
+    "State graphs: nodes, edges, conditional routing",
+    "Checkpoints and persistence",
+    "Human-in-the-loop interrupts"
+   ],
+   "watch": [
+    [
+     "yt:jGg_1h0qzaM",
+     "LangGraph Complete Course for Beginners · freeCodeCamp.org",
+     "1.2M views"
+    ],
+    [
+     "yt:qAF1NjEVHhY",
+     "LangChain vs LangGraph: A Tale of Two Frameworks · IBM Technology",
+     "705K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Build a research agent: plan → search → write → critique → revise",
+    "Add a human approval step before the final answer",
+    "Persist state so a run can resume after a crash"
+   ],
+   "read": [
+    [
+     "LangGraph docs",
+     "https://langchain-ai.github.io/langgraph/"
+    ]
+   ],
+   "check": "Why model an agent as a graph instead of a single while-loop?",
+   "repos": [
+    [
+     "langchain-ai/langgraph",
+     "https://github.com/langchain-ai/langgraph",
+     "45K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Agent memory & planning",
+   "learn": [
+    "Short-term vs long-term memory",
+    "Episodic and semantic memory; vector memory",
+    "Reflection; plan-and-execute"
+   ],
+   "watch": [
+    [
+     "yt:BacJ6sEhqMo",
+     "The Four Types of Memory Every AI Agent Needs · IBM Technology",
+     "170K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Add long-term user memory to your agent",
+    "Test recall across separate sessions",
+    "Implement plan-and-execute and compare with ReAct on 5 tasks"
+   ],
+   "read": [
+    [
+     "Generative Agents (paper)",
+     "https://arxiv.org/abs/2304.03442"
+    ]
+   ],
+   "check": "What should an agent remember, and what should it forget?"
+  },
+  {
+   "t": "learn",
+   "title": "Multi-agent systems",
+   "learn": [
+    "Supervisor, handoffs and swarm patterns",
+    "When multi-agent helps and when it hurts",
+    "Agent SDKs: OpenAI Agents SDK, Claude Agent SDK, CrewAI"
+   ],
+   "watch": [
+    [
+     "yt:sWH0T4Zez6I",
+     "Multi Agent Systems Explained · IBM Technology",
+     "117K views · 1.84M subs"
+    ],
+    [
+     "yt:ZVPlLaehjLk",
+     "Agentic AI Frameworks Explained: Workflows, Multi-Agent & Production · IBM Technology",
+     "144K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Build a supervisor with 2 specialist agents",
+    "Compare against a single agent on 10 tasks: quality, cost, latency",
+    "Write up the results"
+   ],
+   "read": [
+    [
+     "How we built our multi-agent research system · Anthropic",
+     "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+    ]
+   ],
+   "check": "Multi-agent used 4x the tokens. When is that worth it?",
+   "repos": [
+    [
+     "crewAIInc/crewAI",
+     "https://github.com/crewAIInc/crewAI",
+     "61K stars"
+    ],
+    [
+     "openai/openai-agents-python",
+     "https://github.com/openai/openai-agents-python",
+     "30.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Coding agents & computer use",
+   "learn": [
+    "How coding agents work",
+    "Sandboxed code execution",
+    "Browser and computer-use agents; SWE-bench"
+   ],
+   "watch": [
+    [
+     "yt:ntDIxaeo3Wg",
+     "Claude Code – Full Tutorial for Beginners · Tech With Tim",
+     "2.0M views"
+    ]
+   ],
+   "do": [
+    "Use a coding agent to build a feature end to end; note where it failed",
+    "Build a sandboxed code-execution tool with Docker",
+    "Add it to your Day 52 agent"
+   ],
+   "check": "How do you safely let an agent execute code it wrote?"
+  },
+  {
+   "t": "learn",
+   "title": "Agent evaluation & reliability",
+   "learn": [
+    "Outcome vs trajectory evals",
+    "Task success rate and tool-call accuracy",
+    "Benchmarks like tau-bench; regression testing",
+    "Tracing"
+   ],
+   "watch": [
+    [
+     "yt:vuBvf7ZRKTA",
+     "How to evaluate agents in practice · Google Cloud Tech",
+     "60K views · 1.47M subs"
+    ]
+   ],
+   "do": [
+    "Build an eval harness with 30 tasks for your agent",
+    "Track pass rate per version in a table",
+    "Add tracing so you can replay any failed run"
+   ],
+   "check": "Your agent passes 70% of tasks. How do you find out why the other 30% fail?",
+   "repos": [
+    [
+     "confident-ai/deepeval",
+     "https://github.com/confident-ai/deepeval",
+     "19.5K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Project 2: agent (design + tools)",
+   "learn": [
+    "Scoping an agent product",
+    "Tool design for reliability"
+   ],
+   "do": [
+    "Pick one: an AI data analyst (SQL + charts), a support agent with escalation, or a research agent",
+    "Write the design doc: tools, guardrails, eval plan",
+    "Build the tools and expose them via MCP"
+   ],
+   "check": "Is every tool description clear enough that a new engineer could use it?",
+   "repos": [
+    [
+     "modelcontextprotocol/servers",
+     "https://github.com/modelcontextprotocol/servers",
+     "92K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Project 2: agent loop, memory, guardrails",
+   "learn": [
+    "Human approval for risky actions",
+    "Guardrails and budgets"
+   ],
+   "do": [
+    "Implement the agent loop with memory",
+    "Add human approval before any write or irreversible action",
+    "Add step, token and cost budgets per run"
+   ],
+   "check": "What stops your agent from looping forever or spending $50 on one request?"
+  },
+  {
+   "t": "build",
+   "title": "Project 2: evals, tracing, deploy",
+   "learn": [
+    "Tracing with Langfuse or LangSmith",
+    "Shipping an agent demo"
+   ],
+   "do": [
+    "Run your 30-task eval and report results",
+    "Add tracing and deploy",
+    "Record a demo video and write the README with eval numbers"
+   ],
+   "check": "Is Project 2 live, with a README showing its pass rate?"
+  },
+  {
+   "t": "review",
+   "title": "Checkpoint: agents",
+   "learn": [
+    "Agent failure modes: loops, tool misuse, context bloat",
+    "When not to use agents"
+   ],
+   "watch": [
+    [
+     "yt:eHEHE2fpnWQ",
+     "What Are AI Agents Really About? · ByteByteGo",
+     "319K views · 1.44M subs"
+    ],
+    [
+     "yt:mtiOK2QG9Q0",
+     "The 7 Skills You Need to Build AI Agents · IBM Technology",
+     "620K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Mock (45 min): design a customer support agent for an airline",
+    "Explain 5 agent failure modes and their fixes",
+    "Post about Project 2 on LinkedIn"
+   ],
+   "check": "How would you roll out an agent to real customers safely?"
+  },
+  {
+   "t": "learn",
+   "title": "LLM evaluation deep dive",
+   "learn": [
+    "Error analysis on real traces",
+    "LLM-as-judge pitfalls: position and verbosity bias",
+    "Pairwise vs pointwise grading",
+    "Public benchmarks and contamination"
+   ],
+   "watch": [
+    [
+     "yt:kDY4TodQwbg",
+     "What are LLM Benchmarks? · IBM Technology",
+     "29K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Do error analysis on 100 traces from Project 2 and categorize failures",
+    "Build an LLM judge and measure its agreement with your own labels",
+    "Iterate the judge prompt until agreement is above 85%"
+   ],
+   "read": [
+    [
+     "Evaluating the effectiveness of LLM-evaluators · Eugene Yan",
+     "https://eugeneyan.com/writing/llm-evaluators/"
+    ]
+   ],
+   "check": "How do you know your LLM judge is trustworthy?",
+   "repos": [
+    [
+     "promptfoo/promptfoo",
+     "https://github.com/promptfoo/promptfoo",
+     "27.3K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Observability & LLMOps",
+   "learn": [
+    "Tracing and spans",
+    "Prompt versioning and datasets",
+    "User feedback loops; A/B testing prompts"
+   ],
+   "watch": [
+    [
+     "yt:cvPEiPt7HXo",
+     "Large Language Model Operations (LLMOps) Explained · IBM Technology",
+     "44K views · 1.84M subs"
+    ],
+    [
+     "yt:hvnPWgfmvyI",
+     "Why AI Agents Need RAG + Observability · IBM Technology",
+     "49K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Instrument Project 1 with Langfuse",
+    "Add thumbs up/down feedback and store it",
+    "Turn bad-feedback traces into new golden-set cases"
+   ],
+   "check": "Describe the loop from a user complaint to a fixed and tested prompt.",
+   "repos": [
+    [
+     "langfuse/langfuse",
+     "https://github.com/langfuse/langfuse",
+     "37.5K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Fine-tuning: when and how",
+   "learn": [
+    "Fine-tuning vs prompting vs RAG",
+    "Full fine-tuning vs PEFT",
+    "LoRA and QLoRA intuition",
+    "Chat templates and dataset formats"
+   ],
+   "watch": [
+    [
+     "yt:00Q0G84kq3M",
+     "RAG vs. Fine Tuning · IBM Technology",
+     "468K views · 1.84M subs"
+    ],
+    [
+     "yt:6S59Y0ckTm4",
+     "Fine-tuning LLMs: Quantization, LoRA, QLoRA in-depth intuition · Krish Naik",
+     "234K views · 1.53M subs"
+    ]
+   ],
+   "do": [
+    "Write a decision memo: would fine-tuning help Project 1? Why or why not?",
+    "Prepare a 1,000-example dataset in chat format for a narrow task",
+    "Calculate how many trainable parameters LoRA r=16 adds to a 3B model"
+   ],
+   "read": [
+    [
+     "LoRA (paper)",
+     "https://arxiv.org/abs/2106.09685"
+    ],
+    [
+     "QLoRA (paper)",
+     "https://arxiv.org/abs/2305.14314"
+    ]
+   ],
+   "check": "What does LoRA rank control, and what does fine-tuning teach that prompting can't?",
+   "repos": [
+    [
+     "huggingface/peft",
+     "https://github.com/huggingface/peft",
+     "21.9K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Hands-on QLoRA fine-tune",
+   "learn": [
+    "Hugging Face TRL SFTTrainer and PEFT",
+    "Unsloth for fast training",
+    "Hyperparameters and overfitting checks"
+   ],
+   "watch": [
+    [
+     "yt:Vg3dS-NLUT4",
+     "Fine-Tune LLaMA 2 with LoRA and QLoRA, step by step · Krish Naik",
+     "246K views · 1.53M subs"
+    ],
+    [
+     "yt:pTaSDVz0gok",
+     "Easiest Way to Fine-Tune an LLM and Use It With Ollama · Tech With Tim",
+     "381K views · 2.12M subs"
+    ]
+   ],
+   "do": [
+    "Fine-tune a 1–3B model with QLoRA on Colab for a narrow task like JSON extraction",
+    "Compare against the base model + best prompt on a held-out set",
+    "Push the adapter to the Hugging Face Hub"
+   ],
+   "check": "Did fine-tuning beat prompting on your eval? By how much, and at what cost?",
+   "repos": [
+    [
+     "unslothai/unsloth",
+     "https://github.com/unslothai/unsloth",
+     "79.6K stars"
+    ],
+    [
+     "huggingface/trl",
+     "https://github.com/huggingface/trl",
+     "19.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Preference tuning & synthetic data",
+   "learn": [
+    "RLHF and reward models",
+    "DPO and ORPO",
+    "Synthetic data generation and filtering",
+    "Distillation"
+   ],
+   "watch": [
+    [
+     "yt:qPN_XZcJf_s",
+     "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained · StatQuest",
+     "83K views · 1.72M subs"
+    ],
+    [
+     "yt:T_X4XFwKX8k",
+     "RLHF Explained · IBM Technology",
+     "112K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Generate 500 synthetic examples with a strong model",
+    "Filter them with your LLM judge",
+    "Run DPO on your Day 66 model and compare"
+   ],
+   "check": "Why did DPO largely replace PPO for open-model alignment?",
+   "repos": [
+    [
+     "huggingface/trl",
+     "https://github.com/huggingface/trl",
+     "19.7K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Inference & serving",
+   "learn": [
+    "KV cache and continuous batching",
+    "Quantization: GPTQ, AWQ, GGUF",
+    "vLLM, TGI, Ollama; PagedAttention",
+    "Speculative decoding and FlashAttention"
+   ],
+   "watch": [
+    [
+     "yt:McLdlg5Gc9s",
+     "What is vLLM? Efficient AI Inference · IBM Technology",
+     "122K views · 1.84M subs"
+    ],
+    [
+     "yt:mmns33BsBcY",
+     "What Is Quantization? · IBM Technology",
+     "332K views · 1.84M subs"
+    ],
+    [
+     "yt:o0gkdZBtwEg",
+     "How KV Cache Speeds Up LLMs · IBM Technology",
+     "248K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Serve your fine-tuned model with vLLM",
+    "Benchmark throughput vs plain HF generate",
+    "Try a 4-bit quantized version and measure quality loss"
+   ],
+   "read": [
+    [
+     "vLLM docs",
+     "https://docs.vllm.ai"
+    ]
+   ],
+   "check": "Why does continuous batching massively increase throughput?",
+   "repos": [
+    [
+     "vllm-project/vllm",
+     "https://github.com/vllm-project/vllm",
+     "97K stars"
+    ],
+    [
+     "ggml-org/llama.cpp",
+     "https://github.com/ggml-org/llama.cpp",
+     "135K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "GPU memory & cost math",
+   "learn": [
+    "Memory for weights, KV cache and activations",
+    "FLOPs and tokens/sec estimates",
+    "API vs self-hosting cost"
+   ],
+   "do": [
+    "Compute VRAM for 7B and 70B models at fp16 and int4 with 8K context",
+    "Build a spreadsheet comparing API cost vs self-hosting for 10M tokens/day",
+    "Decide which you'd choose for 3 scenarios"
+   ],
+   "read": [
+    [
+     "Transformer Inference Arithmetic · kipply",
+     "https://kipp.ly/transformer-inference-arithmetic/"
+    ]
+   ],
+   "check": "How much GPU memory does a 70B model need at fp16, before KV cache?",
+   "watch": [
+    [
+     "yt:615-yWyS1n0",
+     "What Is LLM Inference? · IBM Technology",
+     "131K views · 1.84M subs"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Security, safety & guardrails",
+   "learn": [
+    "Direct and indirect prompt injection",
+    "Jailbreaks and data exfiltration",
+    "OWASP Top 10 for LLM apps",
+    "PII handling and output filtering"
+   ],
+   "watch": [
+    [
+     "yt:jrHRe9lSqqA",
+     "What Is a Prompt Injection Attack? · IBM Technology",
+     "308K views · 1.84M subs"
+    ],
+    [
+     "yt:gUNXZMcd2jU",
+     "OWASP's Top 10 Ways to Attack LLMs · IBM Technology",
+     "357K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Red-team your Project 2 agent with 20 attacks",
+    "Add mitigations and re-test",
+    "Document the results in the README"
+   ],
+   "read": [
+    [
+     "OWASP Top 10 for LLM Applications",
+     "https://genai.owasp.org/llm-top-10/"
+    ],
+    [
+     "Simon Willison on prompt injection",
+     "https://simonwillison.net/tags/prompt-injection/"
+    ]
+   ],
+   "check": "Why can't you fully solve prompt injection with a better system prompt?",
+   "repos": [
+    [
+     "NVIDIA/garak",
+     "https://github.com/NVIDIA/garak",
+     "10K stars"
+    ]
+   ]
+  },
+  {
+   "t": "learn",
+   "title": "Hallucination control & responsible AI",
+   "learn": [
+    "Why models hallucinate",
+    "Grounding, citations and abstention",
+    "Bias and fairness checks"
+   ],
+   "watch": [
+    [
+     "yt:cfqtFvWOfg0",
+     "Why Large Language Models Hallucinate · IBM Technology",
+     "381K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Add 'I don't know' behavior and citation verification to Project 1",
+    "Measure faithfulness before and after",
+    "Run a simple bias test across 3 demographic variants of the same question"
+   ],
+   "check": "How would you measure hallucination rate in production?"
+  },
+  {
+   "t": "learn",
+   "title": "The open-model landscape",
+   "learn": [
+    "Open-weight families: Llama, Qwen, Mistral, Gemma, DeepSeek",
+    "Licenses",
+    "Leaderboards and their limits"
+   ],
+   "watch": [
+    [
+     "yt:y9k-U9AuDeM",
+     "Should You Use Open Source Large Language Models? · IBM Technology",
+     "418K views · 1.84M subs"
+    ],
+    [
+     "yt:pYax2rupKEY",
+     "How to Choose Large Language Models · IBM Technology",
+     "129K views · 1.84M subs"
+    ]
+   ],
+   "do": [
+    "Evaluate 3 open models on your Project 1 golden set via Ollama",
+    "Pick one and write the justification: quality, speed, license, cost",
+    "Check its license allows commercial use"
+   ],
+   "check": "Why might you choose an open model over a frontier API for a real product?",
+   "repos": [
+    [
+     "ollama/ollama",
+     "https://github.com/ollama/ollama",
+     "187K stars"
+    ]
+   ]
+  },
+  {
+   "t": "review",
+   "title": "Paper reading day",
+   "learn": [
+    "How to read an ML paper in 30 minutes: abstract, figures, method, results"
+   ],
+   "watch": [
+    [
+     "yt:avjX3QrYkls",
+     "Transformers Step-by-Step Explained (Attention Is All You Need) · ByteByteGo",
+     "165K views · 1.44M subs"
+    ]
+   ],
+   "do": [
+    "Write one-paragraph summaries of Attention, InstructGPT, RAG, ReAct and LoRA",
+    "Pick a recent paper from your area of interest and summarize it",
+    "Publish one summary as a blog or LinkedIn post"
+   ],
+   "check": "Can you explain each of the 5 papers' core idea in 2 sentences?"
+  },
+  {
+   "t": "review",
+   "title": "Checkpoint: evals, fine-tuning, serving",
+   "learn": [
+    "Review Days 63–73"
+   ],
+   "do": [
+    "Answer out loud: LoRA rank, KV cache, quantization trade-offs, eval contamination, DPO vs SFT",
+    "Redo one hands-on exercise you rushed",
+    "Update both project READMEs with everything you added"
+   ],
+   "check": "A PM asks 'Should we fine-tune?' Give a structured answer in 2 minutes."
+  },
+  {
+   "t": "learn",
+   "title": "Production architecture for LLM apps",
+   "learn": [
+    "LLM gateway pattern",
+    "Async queues for long-running jobs",
+    "Fallbacks across providers, timeouts, idempotency",
+    "SSE streaming at scale"
+   ],
+   "watch": [
+    [
+     "yt:bSvTVREwSNw",
+     "How ChatGPT Works Technically · ByteByteGo",
+     "962K views · 1.44M subs"
+    ]
+   ],
+   "do": [
+    "Draw the full architecture for your capstone",
+    "Add a provider fallback to Project 1",
+    "Move one slow step to a background queue"
+   ],
+   "read": [
+    [
+     "Patterns for Building LLM-based Systems · Eugene Yan",
+     "https://eugeneyan.com/writing/llm-patterns/"
+    ],
+    [
+     "Building a Generative AI Platform · Chip Huyen",
+     "https://huyenchip.com/2024/07/25/genai-platform.html"
+    ]
+   ],
+   "check": "Your LLM provider goes down. What does your user see?"
+  },
+  {
+   "t": "learn",
+   "title": "Deploying & CI/CD with eval gates",
+   "learn": [
+    "Cloud basics: Cloud Run, ECS or Lambda",
+    "Secrets management",
+    "GitHub Actions; blocking merges on eval regressions"
+   ],
+   "watch": [
+    [
+     "yt:R8_veQiYBjI",
+     "GitHub Actions Tutorial – CI/CD Pipeline with Docker · TechWorld with Nana",
+     "2.4M views"
+    ],
+    [
+     "yt:DMCi7WWTtX0",
+     "How to deploy Cloud Run services with GitHub Actions · Google Cloud Tech",
+     "32K views · 1.47M subs"
+    ]
+   ],
+   "do": [
+    "Create a GitHub Actions pipeline: lint, test, run evals, deploy on merge",
+    "Fail the build if eval score drops more than 2%",
+    "Store API keys in a secrets manager, not in code"
+   ],
+   "check": "How do you stop a prompt change from silently making things worse?"
+  },
+  {
+   "t": "build",
+   "title": "Capstone 1/7: scope & design",
+   "learn": [
+    "Writing a PRD and design doc"
+   ],
+   "do": [
+    "Pick a capstone that combines RAG + agent + evals + deployment (e.g. research assistant, AI analyst, or voice agent for a real workflow)",
+    "Write a PRD, design doc and eval plan",
+    "Build a 30-case golden set before writing code"
+   ],
+   "check": "Can you explain in one sentence who this is for and why it's better than ChatGPT for them?",
+   "repos": [
+    [
+     "Shubhamsaboo/awesome-llm-apps",
+     "https://github.com/Shubhamsaboo/awesome-llm-apps",
+     "145K stars"
+    ],
+    [
+     "microsoft/generative-ai-for-beginners",
+     "https://github.com/microsoft/generative-ai-for-beginners",
+     "124K stars"
+    ]
+   ]
+  },
+  {
+   "t": "build",
+   "title": "Capstone 2/7: core pipeline",
+   "do": [
+    "Build data ingestion and retrieval",
+    "Wire up the main LLM calls with structured outputs",
+    "Run the golden set for a first baseline score"
+   ],
+   "check": "What's your baseline score?"
+  },
+  {
+   "t": "build",
+   "title": "Capstone 3/7: agent & tools",
+   "do": [
+    "Add the agent loop and tools (via MCP where it makes sense)",
+    "Add memory if the use case needs it",
+    "Re-run evals and log the change"
+   ],
+   "check": "Did adding the agent improve the score, or just the cost?"
+  },
+  {
+   "t": "build",
+   "title": "Capstone 4/7: evals & observability",
+   "do": [
+    "Expand the golden set to 75+ cases",
+    "Add an LLM judge with measured agreement",
+    "Add tracing, cost tracking and a simple dashboard"
+   ],
+   "check": "Can you show a chart of quality vs cost across versions?"
+  },
+  {
+   "t": "build",
+   "title": "Capstone 5/7: UI, auth, deploy",
+   "do": [
+    "Build the UI with streaming and sources",
+    "Add authentication and per-user data separation",
+    "Deploy behind your CI/CD pipeline"
+   ],
+   "check": "Is it live at a public URL?"
+  },
+  {
+   "t": "build",
+   "title": "Capstone 6/7: harden",
+   "do": [
+    "Add guardrails and prompt-injection defenses",
+    "Load test with 50 concurrent users",
+    "Set rate limits and a cost cap per user"
+   ],
+   "check": "What breaks first under load, and what did you do about it?"
+  },
+  {
+   "t": "build",
+   "title": "Capstone 7/7: ship & share",
+   "do": [
+    "Write a README with architecture diagram, eval results, cost per query and lessons learned",
+    "Record a 3-minute demo video",
+    "Publish a blog post and LinkedIn post about it"
+   ],
+   "check": "Would a hiring manager see this as production-grade work?"
+  },
+  {
+   "t": "apply",
+   "title": "Resume, portfolio & LinkedIn",
+   "learn": [
+    "Writing impact-driven resume bullets with metrics",
+    "What AI Engineer job descriptions actually ask for"
+   ],
+   "do": [
+    "Rewrite your resume around your 3 projects with numbers (accuracy, latency, cost)",
+    "Pin projects on GitHub and add a profile README",
+    "Update LinkedIn headline and About section; build a one-page portfolio site"
+   ],
+   "read": [
+    [
+     "Tech Interview Handbook: Resume guide",
+     "https://www.techinterviewhandbook.org/resume/"
+    ]
+   ],
+   "check": "Does each project bullet say what you built, the tech, and a measurable result?",
+   "watch": [
+    [
+     "yt:BOY65Sw8xL0",
+     "Complete AI Engineering Roadmap · Krish Naik",
+     "261K views · 1.53M subs"
+    ]
+   ],
+   "repos": [
+    [
+     "yangshun/tech-interview-handbook",
+     "https://github.com/yangshun/tech-interview-handbook",
+     "143K stars"
+    ]
+   ]
+  },
+  {
+   "t": "mock",
+   "title": "GenAI system design I",
+   "learn": [
+    "Framework: requirements → model choice → data → RAG/agent architecture → evals → serving → safety → cost"
+   ],
+   "watch": [
+    [
+     "yt:BTjxUS_PylA",
+     "8 Most Important System Design Concepts · ByteByteGo",
+     "616K views · 1.44M subs"
+    ],
+    [
+     "yt:p4pHsuEf4Ms",
+     "Generative AI vs Agentic AI vs AI Agents · Krish Naik",
+     "633K views · 1.53M subs"
+    ]
+   ],
+   "do": [
+    "Mock (45 min): design an enterprise RAG chatbot over Confluence + Slack",
+    "Mock (45 min): design a code-completion assistant",
+    "Write post-mortems for both"
+   ],
+   "read": [
+    "Generative AI System Design Interview by Ali Aminian & Hao Sheng (ByteByteGo)"
+   ],
+   "check": "Did you cover evals and cost in both designs without being prompted?"
+  },
+  {
+   "t": "mock",
+   "title": "GenAI system design II",
+   "do": [
+    "Mock: design a ChatGPT-like service for 10M users",
+    "Mock: design an AI customer support agent with human handoff",
+    "Mock: design LLM-based content moderation"
+   ],
+   "watch": [
+    [
+     "yt:bSvTVREwSNw",
+     "How ChatGPT Works Technically (architecture) · ByteByteGo",
+     "962K views · 1.44M subs"
+    ]
+   ],
+   "check": "How do you handle GPU capacity during a traffic spike?"
+  },
+  {
+   "t": "mock",
+   "title": "LLM & ML theory drill",
+   "learn": [
+    "Transformers and attention math",
+    "Tokenization and decoding strategies",
+    "RLHF/DPO, RAG, evals, fine-tuning, quantization"
+   ],
+   "do": [
+    "Answer 50 theory questions out loud and record yourself",
+    "Re-study every answer that took more than 90 seconds",
+    "Do one mock with a friend asking random questions"
+   ],
+   "check": "Explain the full journey of one prompt: tokenization → forward pass → sampling → detokenization.",
+   "watch": [
+    [
+     "yt:LPZh9BOjkQs",
+     "Large Language Models explained briefly · 3Blue1Brown",
+     "8.6M views"
+    ],
+    [
+     "yt:9-Jl0dxWQs8",
+     "How might LLMs store facts · 3Blue1Brown",
+     "2.4M views"
+    ]
+   ],
+   "repos": [
+    [
+     "khangich/machine-learning-interview",
+     "https://github.com/khangich/machine-learning-interview",
+     "12.9K stars"
+    ]
+   ]
+  },
+  {
+   "t": "mock",
+   "title": "Coding rounds for AI engineers",
+   "learn": [
+    "Practical Python coding rounds",
+    "LeetCode-style basics: arrays, hash maps, heaps, two pointers"
+   ],
+   "watch": [
+    [
+     "yt:T0u5nwSA0w0",
+     "NeetCode 150 – All Coding Interview Questions Solved · freeCodeCamp.org",
+     "968K views · 12M subs"
+    ],
+    [
+     "yt:UrcwDOEBzZE",
+     "Most Common Concepts for Coding Interviews · NeetCode",
+     "505K views · 1.12M subs"
+    ]
+   ],
+   "do": [
+    "In 45 minutes each: top-k retrieval with NumPy, a streaming chat endpoint, an async retry-with-backoff wrapper",
+    "Implement multi-head attention from memory in PyTorch",
+    "Solve 5 LeetCode mediums from NeetCode 150"
+   ],
+   "check": "Can you implement scaled dot-product attention without looking anything up?"
+  },
+  {
+   "t": "apply",
+   "title": "Behavioral stories + applications",
+   "learn": [
+    "STAR format",
+    "Common behavioral questions for AI roles"
+   ],
+   "do": [
+    "Write 6 STAR stories: a failure, a conflict, an ambiguous problem, a big impact, a fast learning curve, a trade-off",
+    "Apply to 20 roles: AI Engineer, Applied AI Engineer, LLM Engineer, ML Engineer (GenAI)",
+    "Message 10 engineers at target companies asking for referrals"
+   ],
+   "check": "Can you tell your '90 days to AI Engineer' story in 2 minutes?"
+  },
+  {
+   "t": "apply",
+   "title": "Launch day",
+   "do": [
+    "Full mock loop with a peer: system design + coding + theory + behavioral",
+    "Publish a '90 days to AI Engineer' retrospective post",
+    "Set your weekly cadence going forward: 10 applications, 2 mocks, 1 new mini-project"
+   ],
+   "check": "Go back to the job-ready checklist at the top. Can you tick every item?"
+  }
+ ],
+ "resources": [
+  [
+   "Neural Networks: Zero to Hero · Andrej Karpathy",
+   "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+   "YouTube playlist · 1.77M subs"
+  ],
+  [
+   "3Blue1Brown",
+   "https://www.youtube.com/@3blue1brown",
+   "YouTube · 8.76M subs"
+  ],
+  [
+   "StatQuest with Josh Starmer",
+   "https://www.youtube.com/@statquest",
+   "YouTube · 1.72M subs"
+  ],
+  [
+   "IBM Technology",
+   "https://www.youtube.com/@IBMTechnology",
+   "YouTube · 1.84M subs"
+  ],
+  [
+   "freeCodeCamp.org",
+   "https://www.youtube.com/@freecodecamp",
+   "YouTube · 12M subs"
+  ],
+  [
+   "rasbt/LLMs-from-scratch",
+   "https://github.com/rasbt/LLMs-from-scratch",
+   "GitHub · 108K stars"
+  ],
+  [
+   "mlabonne/llm-course",
+   "https://github.com/mlabonne/llm-course",
+   "GitHub · 85K stars"
+  ],
+  [
+   "AI Engineering · Chip Huyen (book)",
+   "https://www.oreilly.com/library/view/ai-engineering/9781098166298/",
+   "Companion repo chiphuyen/aie-book · 18.3K stars"
+  ],
+  [
+   "Anthropic engineering blog",
+   "https://www.anthropic.com/engineering",
+   "Agents, context engineering, evals"
+  ]
+ ],
+ "note": "Every video is a direct link and meets the bar: 1M+ views, or a channel with 1M+ subscribers (both shown next to each link). Every GitHub repo has 10K+ stars. Counts were checked on Nov 15, 2026. Some days have no video on purpose: nothing on that exact topic met the bar."
+};
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function vid(item){
+    let [url,label,meta]=item;
+    if(url.startsWith('yt:')) url='https://www.youtube.com/watch?v='+url.slice(3);
+    else if(url.startsWith('ytp:')) url='https://www.youtube.com/playlist?list='+url.slice(4);
+    return '<span class="vid"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>'+(meta?' <span class="kind">'+esc(meta)+'</span>':'')+'</span>';
+  }
+  function rd(item){
+    if(Array.isArray(item)) return '<a href="'+esc(item[1])+'" target="_blank" rel="noopener">'+esc(item[0])+'</a>';
+    return esc(item);
+  }
+  const list = (arr,fn) => '<ul>'+arr.map(x=>'<li>'+fn(x)+'</li>').join('')+'</ul>';
+
+  $('eyebrow').textContent = CAL.eyebrow; $('h1').textContent = CAL.title; $('lede').textContent = CAL.lede;
+  $('note').textContent = CAL.note;
+  if(CAL.outcomes){$('outcomes').hidden=false;$('outh').textContent=CAL.outcomesTitle;$('outlist').innerHTML=CAL.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')}
+  $('res').innerHTML = CAL.resources.map(r=>'<div><a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a><small>'+esc(r[2])+'</small></div>').join('');
+
+  const L = CAL.labels;
+  function dayHTML(d,n){
+    const t = d.t; let b = '';
+    if(d.learn) b += '<div class="sec"><h4>'+L.learn+'</h4>'+list(d.learn,esc)+'</div>';
+    if(d.watch) b += '<div class="sec"><h4>'+L.watch+'</h4>'+list(d.watch,vid)+'</div>';
+    if(d.do) b += '<div class="sec"><h4>'+L.do+'</h4>'+list(d.do,esc)+'</div>';
+    if(d.read) b += '<div class="sec"><h4>'+L.read+'</h4>'+list(d.read,rd)+'</div>';
+    if(d.repos) b += '<div class="sec"><h4>'+(L.repos||'GitHub repos')+'</h4>'+list(d.repos,r=>'<span class="vid"><a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+'</a> <span class="kind">★ '+esc(r[2])+'</span></span>')+'</div>';
+    if(d.check) b += '<div class="sec full check"><h4>'+L.check+'</h4><p>'+esc(d.check)+'</p></div>';
+    return '<article class="day" id="day-'+n+'" data-t="'+t+'">'+
+      '<details><summary><span class="dnum"><b>Day '+n+'</b></span>'+
+      '<span class="dtitle">'+esc(d.title)+'</span>'+
+      '<span class="pill" style="color:var(--t-'+t+')">'+CAL.types[t]+'</span></summary>'+
+      '<div class="body">'+b+'</div></details></article>';
+  }
+
+  let html='', rail='';
+  CAL.phases.forEach((p,i)=>{
+    const [a,z]=p.range;
+    rail += '<button class="ph" type="button" data-p="'+i+'"><b>'+esc(p.name)+'</b><span>Days '+a+'–'+z+'</span></button>';
+    html += '<section class="phase" id="phase-'+i+'"><div class="phase-head"><h2>'+esc(p.name)+'</h2><span class="rng">Days '+a+'–'+z+'</span></div><p class="phase-goal">'+esc(p.goal)+'</p>';
+    for(let n=a;n<=z;n++) html += dayHTML(CAL.days[n-1],n);
+    html += '</section>';
+  });
+  $('main').innerHTML = html; $('phases').innerHTML = rail;
+
+  const present = [...new Set(CAL.days.map(d=>d.t))];
+  $('filters').innerHTML = ['all',...present].map(t=>'<button class="chip" type="button" data-f="'+t+'" aria-pressed="'+(t==='all')+'">'+(t==='all'?'All days':CAL.types[t])+'</button>').join('');
+  $('filters').addEventListener('click',e=>{
+    const c=e.target.closest('.chip'); if(!c) return; const f=c.dataset.f;
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));
+    document.querySelectorAll('.day').forEach(d=>d.hidden = f!=='all' && d.dataset.t!==f);
+  });
+  $('phases').addEventListener('click',e=>{const b=e.target.closest('.ph'); if(b) $('phase-'+b.dataset.p).scrollIntoView({behavior:'smooth'})});
+
+  let expanded=false;
+  $('expand').addEventListener('click',()=>{expanded=!expanded;document.querySelectorAll('.day details').forEach(d=>d.open=expanded);$('expand').textContent=expanded?'Collapse all days':'Expand all days'});
+  $('day-1').querySelector('details').open=true;
+})();
+</script>
+
+</body></html>
